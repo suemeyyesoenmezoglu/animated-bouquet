@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14040e">
+    <title>Blooming Bouquet ✨</title>
+    <link rel="icon" type="image/svg+xml" href="assets/kokina.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="scene">
+        <!-- Yıldızlı ve 4 köşeli parıltılı arka plan -->
+        <div class="stars" id="stars"></div>
+
+        <!-- Merkezdeki sıcak altın ışık -->
+        <div class="golden-light" id="golden-light"></div>
+
+        <!-- Buket alanı -->
+        <div class="bouquet-container" id="bouquet">
+            <svg id="bouquet-svg" viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- DOLGUN PARLAK YAPRAK RENKLERİ -->
+                    <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2cd993"/>
+                        <stop offset="50%" stop-color="#0fa872"/>
+                        <stop offset="100%" stop-color="#065940"/>
+                    </linearGradient>
+
+                    <linearGradient id="leafMid" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6cffbf"/>
+                        <stop offset="45%" stop-color="#1fd48f"/>
+                        <stop offset="100%" stop-color="#0a7d56"/>
+                    </linearGradient>
+
+                    <linearGradient id="leafBright" x1="10%" y1="0%" x2="90%" y2="100%">
+                        <stop offset="0%" stop-color="#b8ffe0"/>
+                        <stop offset="30%" stop-color="#48f5ab"/>
+                        <stop offset="75%" stop-color="#14bf82"/>
+                        <stop offset="100%" stop-color="#09734f"/>
+                    </linearGradient>
+
+                    <!-- KIRMIZI KOKİNA MEYVESİ -->
+                    <radialGradient id="berryGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#fff0f0"/>
+                        <stop offset="22%" stop-color="#ff6b78"/>
+                        <stop offset="60%" stop-color="#e61c38"/>
+                        <stop offset="100%" stop-color="#8c001c"/>
+                    </radialGradient>
+
+                    <!-- IŞILTILI ALTIN KURDELE -->
+                    <linearGradient id="ribbonWing" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="35%" stop-color="#fff8cc"/>
+                        <stop offset="75%" stop-color="#ffe785"/>
+                        <stop offset="100%" stop-color="#f2c44e"/>
+                    </linearGradient>
+
+                    <linearGradient id="ribbonTail" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="30%" stop-color="#fff7c2"/>
+                        <stop offset="75%" stop-color="#ffe37a"/>
+                        <stop offset="100%" stop-color="#e3ad3b"/>
+                    </linearGradient>
+
+                    <radialGradient id="ribbonCore" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="55%" stop-color="#fffbe0"/>
+                        <stop offset="100%" stop-color="#ffe57f"/>
+                    </radialGradient>
+
+                    <!-- DAL RENGİ -->
+                    <linearGradient id="stemGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#fff0a6"/>
+                        <stop offset="35%" stop-color="#9ad96c"/>
+                        <stop offset="100%" stop-color="#2c8c57"/>
+                    </linearGradient>
+
+                    <!-- MEYVE KIRMIZI AURA FİLTRESİ -->
+                    <filter id="berryGlow" x="-80%" y="-80%" width="260%" height="260%">
+                        <feGaussianBlur stdDeviation="8" result="blur"/>
+                        <feColorMatrix type="matrix"
+                            values="1 0 0 0 0.2
+                                    0 0.2 0 0 0
+                                    0 0 0.25 0 0
+                                    0 0 0 0.85 0" result="redGlow"/>
+                        <feMerge>
+                            <feMergeNode in="redGlow"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+
+                    <!-- YOĞUN KURDELE IŞILTI FİLTRESİ -->
+                    <filter id="ribbonGlow" x="-100%" y="-100%" width="300%" height="300%">
+                        <feGaussianBlur stdDeviation="16" result="blurBig"/>
+                        <feGaussianBlur stdDeviation="6" result="blurMid"/>
+                        <feMerge>
+                            <feMergeNode in="blurBig"/>
+                            <feMergeNode in="blurMid"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+
+                    <!-- PARILTI YILDIZI FİLTRESİ -->
+                    <filter id="sparkleGlow" x="-100%" y="-100%" width="300%" height="300%">
+                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- 1. ARKA KATMAN DOLGUN YAPRAKLAR -->
+                <g id="leaves-back" fill="url(#leafDark)" stroke="#054733" stroke-width="2" stroke-linejoin="round">
+                    <!-- Sol alt sarkan yapraklar -->
+                    <path d="M275 350 C220 350 175 375 155 405 C195 408 245 385 280 360 Z"/>
+                    <path d="M270 340 C205 325 140 345 110 365 C155 382 225 370 275 348 Z"/>
+                    <path d="M255 315 C180 285 115 295 85 312 C135 338 205 335 260 322 Z"/>
+                    <!-- Sol yan ve üst arka yapraklar -->
+                    <path d="M245 275 C165 240 105 235 80 255 C120 290 190 295 250 285 Z"/>
+                    <path d="M250 245 C185 190 155 135 160 105 C205 130 245 185 260 240 Z"/>
+                    <path d="M275 215 C245 145 255 90 278 65 C305 105 305 165 288 215 Z"/>
+                    <path d="M305 225 C315 150 340 105 365 88 C375 135 350 195 315 230 Z"/>
+                    <!-- Sağ arka yapraklar -->
+                    <path d="M330 250 C365 180 410 135 445 130 C435 180 390 230 340 258 Z"/>
+                    <path d="M345 285 C405 230 465 210 505 225 C475 265 415 290 350 298 Z"/>
+                    <path d="M345 320 C410 295 465 305 495 325 C455 350 395 345 340 330 Z"/>
+                    <path d="M330 345 C385 345 435 365 455 390 C410 395 360 375 325 355 Z"/>
+                </g>
+
+                <!-- 2. DALLAR (Kurdele üstünden yukarı yayılan) -->
+                <g id="stems" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round">
+                    <path d="M298 355 Q245 290 155 245"/>
+                    <path d="M299 355 Q265 255 215 160"/>
+                    <path d="M300 355 Q290 235 285 110"/>
+                    <path d="M302 355 Q335 245 390 155"/>
+                    <path d="M305 355 Q370 285 455 245"/>
+                    <path d="M295 355 Q275 305 255 265"/>
+                    <path d="M308 355 Q335 310 370 275"/>
+                </g>
+
+                <!-- 3. ORTA KATMAN DOLGUN YAPRAKLAR -->
+                <g id="leaves-mid" fill="url(#leafMid)" stroke="#086647" stroke-width="1.8" stroke-linejoin="round">
+                    <!-- Sol orta dolgun yapraklar -->
+                    <path d="M285 335 C225 305 165 280 120 292 C155 330 220 345 285 345 Z"/>
+                    <path d="M270 305 C205 255 145 205 115 218 C145 265 205 300 270 315 Z"/>
+                    <path d="M268 270 C215 210 185 150 202 125 C242 155 268 215 278 268 Z"/>
+                    <!-- Üst orta yapraklar -->
+                    <path d="M285 245 C265 180 280 125 305 102 C328 140 320 200 295 248 Z"/>
+                    <path d="M312 255 C330 185 365 140 398 132 C402 180 365 230 322 260 Z"/>
+                    <!-- Sağ orta dolgun yapraklar -->
+                    <path d="M332 285 C380 225 435 190 472 195 C455 242 400 280 338 295 Z"/>
+                    <path d="M335 315 C395 275 455 265 490 285 C455 320 395 328 335 325 Z"/>
+                    <path d="M325 340 C375 325 425 335 450 358 C408 372 360 362 322 348 Z"/>
+                </g>
+
+                <!-- 4. ÖN KATMAN PARLAK YAPRAKLAR -->
+                <g id="leaves-front" fill="url(#leafBright)" stroke="#0a7852" stroke-width="1.6" stroke-linejoin="round">
+                    <!-- Sol alt & orta ön yapraklar -->
+                    <path d="M292 348 C240 310 190 295 162 315 C192 350 245 360 292 355 Z"/>
+                    <path d="M285 320 C235 265 185 230 165 248 C190 292 238 320 288 328 Z"/>
+                    <path d="M288 295 C250 235 235 185 255 165 C288 195 298 248 295 295 Z"/>
+                    <!-- Merkez & sağ ön yapraklar -->
+                    <path d="M305 298 C302 230 325 180 352 170 C365 215 345 268 312 300 Z"/>
+                    <path d="M322 315 C355 255 405 225 438 235 C425 280 375 310 325 322 Z"/>
+                    <path d="M322 340 C370 300 422 295 452 315 C420 345 370 352 322 348 Z"/>
+                </g>
+
+                <!-- YAPRAK DAMARLARI VE PARLAKLIKLAR -->
+                <g id="leaf-veins" fill="none" stroke="#d4ffec" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+                    <path d="M175 316 Q225 325 280 346"/>
+                    <path d="M178 254 Q225 280 278 318"/>
+                    <path d="M258 178 Q275 230 290 288"/>
+                    <path d="M348 182 Q335 235 312 290"/>
+                    <path d="M428 242 Q382 275 330 315"/>
+                    <path d="M440 316 Q385 325 332 342"/>
+                    <path d="M128 292 Q195 312 272 336"/>
+                    <path d="M206 138 Q238 195 268 258"/>
+                    <path d="M304 114 Q302 178 292 238"/>
+                    <path d="M462 204 Q405 245 342 285"/>
+                </g>
+
+                <!-- 5. KIRMIZI KOKİNA MEYVE SALKIMLARI (JS ile dolgun, üst üste binmiş ve parlak oluşturulur) -->
+                <g id="berries-layer" filter="url(#berryGlow)"></g>
+
+                <!-- 6. ALTIN IŞILTILI KURDELE -->
+                <g id="ribbon" filter="url(#ribbonGlow)">
+                    <!-- Sol aşağı sarkan kurdele ucu -->
+                    <path d="M294 362 L248 475 L268 456 L278 480 L302 368 Z"
+                          fill="url(#ribbonTail)" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- Sağ aşağı sarkan kurdele ucu -->
+                    <path d="M306 362 L352 475 L332 456 L322 480 L298 368 Z"
+                          fill="url(#ribbonTail)" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+
+                    <!-- Sol dolgun fiyonk kanadı -->
+                    <path d="M298 352
+                             C265 315 212 315 212 355
+                             C212 392 262 392 296 365 Z"
+                          fill="url(#ribbonWing)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+
+                    <!-- Sağ dolgun fiyonk kanadı -->
+                    <path d="M302 352
+                             C335 315 388 315 388 355
+                             C388 392 338 392 304 365 Z"
+                          fill="url(#ribbonWing)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+
+                    <!-- Fiyonk merkez düğümü -->
+                    <ellipse cx="300" cy="358" rx="16" ry="17"
+                             fill="url(#ribbonCore)" stroke="#ffffff" stroke-width="2"/>
+                </g>
+
+                <!-- 7. BUKET ÜZERİNDEKİ 4 KÖŞELİ PARILTILAR -->
+                <g id="bouquet-sparkles" filter="url(#sparkleGlow)"></g>
+            </svg>
+        </div>
+
+        <!-- Yeniden oynat -->
+        <button id="replay-button">Yeniden Oynat</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

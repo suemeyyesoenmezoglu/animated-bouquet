@@ -1,0 +1,473 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #10030b;
+    font-family: Georgia, serif;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        ellipse at 50% 48%,
+        #3d0f28 0%,
+        #220717 45%,
+        #0b0208 100%
+    );
+}
+
+/* ARKA PLAN YILDIZLARI */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff7e6;
+    box-shadow:
+        0 0 6px #ffe6b3,
+        0 0 12px rgba(255, 195, 110, 0.7);
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+.sparkle-star {
+    position: absolute;
+    background: #ffffff;
+    clip-path: polygon(
+        50% 0%, 60% 40%, 100% 50%, 60% 60%,
+        50% 100%, 40% 60%, 0% 50%, 40% 40%
+    );
+    filter:
+        drop-shadow(0 0 6px #ffffff)
+        drop-shadow(0 0 12px #ffd88a);
+    animation: sparkleTwinkle 3.5s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.75);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+@keyframes sparkleTwinkle {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.6) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(12deg);
+    }
+}
+
+/* MERKEZDEKİ ALTIN IŞILTI */
+
+.golden-light {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    top: 58%;
+    left: 50%;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 220, 0.95) 0%,
+        rgba(255, 220, 145, 0.75) 20%,
+        rgba(255, 190, 90, 0.4) 45%,
+        rgba(255, 150, 50, 0) 75%
+    );
+
+    filter: blur(15px);
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.golden-light.show {
+    animation: goldenAppear 2s ease-out forwards;
+}
+
+@keyframes goldenAppear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.05);
+    }
+
+    35% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+
+    100% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+/* BUKET ALANI */
+
+.bouquet-container {
+    position: relative;
+    width: min(92vw, 660px);
+    aspect-ratio: 600 / 520;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 3;
+    transform-origin: center center;
+    opacity: 1;
+}
+
+#bouquet-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* BAŞLANGIÇTA BÜTÜN KATMANLAR GİZLİ */
+
+#stems,
+#leaves-back,
+#leaves-mid,
+#leaves-front,
+#leaf-veins,
+#berries-layer,
+#ribbon,
+#bouquet-sparkles {
+    opacity: 0;
+}
+
+/* SAPLARIN ÇİZİLEREK OLUŞMASI */
+
+#stems {
+    visibility: visible;
+}
+
+#stems path {
+    stroke-linecap: round;
+    stroke-dasharray: var(--stem-length, 300);
+    stroke-dashoffset: var(--stem-length, 300);
+}
+
+.bouquet-container.bloom #stems {
+    animation: stemsAppear 1.5s ease-out 1.5s forwards;
+}
+
+.bouquet-container.bloom #stems path {
+    animation: stemGrow 1.5s ease-out 1.5s forwards;
+}
+
+@keyframes stemsAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes stemGrow {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* YAPRAK DAMARLARININ YUMUŞAKÇA UZAMASI */
+#leaf-veins path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.bouquet-container.bloom #leaf-veins {
+  opacity: 1;
+}
+
+.bouquet-container.bloom #leaf-veins path {
+  animation: veinsGrow 1.8s ease-out 5.8s forwards;
+}
+
+@keyframes veinsGrow {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.3;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+}
+
+
+/* YAPRAKLARIN DALLAR ÜZERİNDE YUMUŞAKÇA AÇILMASI */
+
+#leaves-back,
+#leaves-mid,
+#leaves-front {
+    transform-box: view-box;
+    transform-origin: 300px 355px;
+}
+
+.bouquet-container.bloom #leaves-back {
+    animation:
+        leavesAppear 2.8s cubic-bezier(0.22, 0.8, 0.25, 1) 4.3s forwards;
+}
+
+.bouquet-container.bloom #leaves-mid {
+    animation:
+        leavesAppear 2.8s cubic-bezier(0.22, 0.8, 0.25, 1) 4.8s forwards;
+}
+
+.bouquet-container.bloom #leaves-front {
+    animation:
+        leavesAppear 2.8s cubic-bezier(0.22, 0.8, 0.25, 1) 5.3s forwards;
+}
+
+@keyframes leavesAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.15);
+    }
+
+    35% {
+        opacity: 0.65;
+        transform: scale(0.65);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+
+    85% {
+        transform: scale(0.99);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* KIRMIZI KOKİNA MEYVELERİ */
+
+#berries-layer {
+    opacity: 0;
+}
+
+.bouquet-container.bloom #berries-layer {
+    animation: berriesAppear 1.4s ease-out 5.6s forwards;
+}
+
+@keyframes berriesAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ALTIN KURDELE */
+
+#ribbon {
+    opacity: 0;
+    transform-box: view-box;
+    transform-origin: 300px 360px;
+    transform: scale(0.05);
+}
+
+.bouquet-container.bloom #ribbon {
+    animation:
+        ribbonAppear 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 6.7s forwards,
+        ribbonBreath 3s ease-in-out 8.3s infinite;
+}
+
+@keyframes ribbonAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.05);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes ribbonBreath {
+    0%, 100% {
+        filter: drop-shadow(0 0 3px rgba(255, 215, 130, 0.15));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 7px rgba(255, 215, 130, 0.35));
+    }
+}
+
+/* BUKET ÜZERİNDEKİ P I R I L T I L A R */
+
+#bouquet-sparkles {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bouquet-container.bloom #bouquet-sparkles {
+    animation: sparkleReveal 1s ease-out 8s forwards;
+}
+
+@keyframes sparkleReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* BÜTÜN P I R I L T I L A R */
+
+.bouquet-glint {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.bouquet-container.bloom .bouquet-glint {
+    animation:
+        bouquetGlint
+        var(--glint-duration, 2.8s)
+        ease-in-out
+        calc(8.8s + var(--glint-delay, 0s))
+        infinite;
+}
+
+/* YAPRAK IŞIKLARI */
+
+.glint-leaf {
+    fill: #e3fff0;
+    filter:
+        drop-shadow(0 0 2px #ffffff)
+        drop-shadow(0 0 5px #8dffc4);
+}
+
+/* KIRMIZI MEYVE IŞIKLARI */
+
+.glint-berry {
+    fill: #ffffff;
+    filter:
+        drop-shadow(0 0 3px #ffffff)
+        drop-shadow(0 0 7px #ff7187);
+}
+
+/* KURDELE IŞIKLARI */
+
+.glint-ribbon {
+    fill: #fffef0;
+    filter:
+        drop-shadow(0 0 3px #fff4c4)
+        drop-shadow(0 0 8px #ffd36b);
+}
+
+/* IŞIKLARIN PARLAYIP SÖNMESİ */
+
+@keyframes bouquetGlint {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.25) rotate(0deg);
+    }
+
+    35% {
+        opacity: 0.9;
+        transform: scale(0.9) rotate(12deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(20deg);
+    }
+
+    70% {
+        opacity: 0.55;
+        transform: scale(0.75) rotate(30deg);
+    }
+}
+
+/* YENİDEN OYNAT BUTONU */
+
+#replay-button {
+    position: absolute;
+    bottom: 28px;
+    padding: 11px 26px;
+
+    border: 1px solid rgba(255, 224, 150, 0.5);
+    border-radius: 30px;
+
+    background: rgba(45, 12, 28, 0.72);
+    color: #ffe7b3;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: all 0.25s ease;
+
+    z-index: 5;
+}
+
+#replay-button:hover {
+    background: rgba(135, 35, 65, 0.75);
+    box-shadow: 0 0 18px rgba(255, 210, 120, 0.45);
+    transform: translateY(-2px);
+}
